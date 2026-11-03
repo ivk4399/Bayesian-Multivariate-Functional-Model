@@ -1,6 +1,13 @@
-# Code licensing decision required
+# Copyright and Code Usage
 
-No license has been selected on behalf of the authors. Until a license is
-added, normal copyright rules apply and public reuse rights are not granted.
-Obtain coauthor/institutional approval, then consider MIT or BSD-3-Clause
-for code and a separate data license if data release is authorized.
+Copyright © 2026. All rights reserved.
+
+This repository contains research code developed for the manuscript "Bayesian Latent Functional Model for Facial Action-Unit Trajectories."
+
+No open-source license is granted for this repository.
+
+The source code is made publicly available for transparency and scientific review. All rights are reserved by the respective copyright holders.
+
+Permission is required for redistribution, modification, or reuse beyond what is permitted by applicable law.
+
+The original participant-level datasets are not publicly available due to confidentiality and data-sharing restrictions.
