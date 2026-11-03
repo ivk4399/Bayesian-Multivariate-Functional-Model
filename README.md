@@ -1,4 +1,4 @@
-# Bayesian Latent Functional Model for Facial Action-Unit Trajectories
+# Explainable Bayesian Latent Score Model for Functional Data with Application to Autism Spectrum Disorder Scoring
 
 **Reproducibility materials — preparation draft; not yet validated.**
 
