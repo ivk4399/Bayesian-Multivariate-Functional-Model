@@ -17,8 +17,7 @@
 - The manuscript analysis code comments indicate 34 NT and 21 ASD
   participants; these are *code comments*, not independently validated data.
 - Curves: OpenFace AU intensity time series, with raw intensities generally
-  in [0,5]. Some analysis inputs may be transformed. Verify the actual
-  scale of `Data_all.RData` before running.
+  in [0,5]. Some analysis inputs ( AU intensities) may be transformed for computational stability. 
 - `data/private/imputed_matrix.csv`: FPCA comparator input. Column names,
   feature definitions, imputation procedure and missingness need to be
   documented by the data owner.
