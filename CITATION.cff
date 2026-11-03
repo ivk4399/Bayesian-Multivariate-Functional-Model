@@ -1,5 +1,28 @@
+
 cff-version: 1.2.0
-message: "Please cite the associated manuscript and this software repository."
-title: "Bayesian latent functional model for facial action-unit trajectories"
+
+message: "If you use this code, please cite the associated manuscript and this software repository."
+
+title: "Explainable Bayesian Latent Score Model for Functional Data with Application to Autism Spectrum Disorder Scorings"
+
 type: software
-# Before public release: add authors, ORCID, DOI, repository URL, and version.
+
+authors:
+  - family-names: Kondaurova
+    given-names: Irina
+    # orcid: "https://orcid.org/0009-0003-6895-1830"
+
+repository-code: "https://github.com/ivk4399/Bayesian-Multivariate-Functional-Model"
+
+version: "1.0.0"
+
+date-released: "YYYY-MM-DD"
+
+keywords:
+  - Bayesian hierarchical modeling
+  - Multivariate functional data analysis
+  - Variational Bayes
+  - Facial action units
+  - Autism spectrum disorder
+  - Stan
+  - R
