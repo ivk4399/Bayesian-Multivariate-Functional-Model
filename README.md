@@ -1,6 +1,5 @@
 # Explainable Bayesian Latent Score Model for Functional Data with Application to Autism Spectrum Disorder Scoring
 
-**Reproducibility materials — preparation draft; not yet validated.**
 
 This repository organizes R analysis code for a Bayesian latent functional
 model applied to dynamic facial action-unit (AU) intensity trajectories
@@ -9,11 +8,9 @@ children with autism spectrum disorder (ASD) and neurotypical (NT) children
 and examines diagnostic classification, predictive performance and
 AU–emotion patterns.
 
-> **Status:** The original Stan model is now included. The original empirical
+> **Status:** The original Stan model is included. The original empirical
 > datasets (`Data_all.RData` and `imputed_matrix.csv`) are restricted and
-> **will not be shared**. This is a code-availability release candidate, not
-> a publicly reproducible empirical-results archive. The scripts have not
-> been validated end-to-end.
+> **will not be shared**. 
 
 ## Contents
 
