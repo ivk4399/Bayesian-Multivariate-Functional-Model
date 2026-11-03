@@ -1,0 +1,5 @@
+cff-version: 1.2.0
+message: "Please cite the associated manuscript and this software repository."
+title: "Bayesian latent functional model for facial action-unit trajectories"
+type: software
+# Before public release: add authors, ORCID, DOI, repository URL, and version.
