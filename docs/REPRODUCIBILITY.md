@@ -2,7 +2,7 @@
 
 ## Script inventory
 
-- `01_simulation_study.R`: simulated training/test datasets; Bayesian VB vs FPCA logistic.
+- `01_simulation_study.R`: simulated training/test datasets; Bayesian VB vs FPCA logistic for D=1 and K=3
 - `02_misspecification_study.R`: true vs fitted latent dimension.
 - `03_main_model_tables.R`: real-data fit and model summaries.
 - `04_subject_level_cv.R`: subject-stratified cross-validation.
