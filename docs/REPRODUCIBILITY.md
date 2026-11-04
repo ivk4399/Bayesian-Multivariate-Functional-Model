@@ -2,10 +2,10 @@
 
 ## Script inventory
 
-- `01_simulation_study.R`: simulated training/test datasets; Bayesian VB vs FPCA logistic for D=1 and K=3
+- `01_simulation_study.R`: true D=3 vs fitted D=1,3,5 latent dimension.
 - `02_misspecification_study.R`: true D=3 vs fitted D=1,3,5 latent dimension.
 - `03_main_model_tables.R`: real-data fit and model summaries for D=8.
-- `04_subject_level_cv.R`: subject-stratified cross-validation.
+- `04_fold_level_cv_test.R`: fold-stratified cross-validation for D=8.
 - `05_fpca_comparators.R`: FPCA classifier comparisons.
 - `06_predictive_coverage.R`: 50%, 80%, 95% predictive interval coverage.
 - `07_elbo_dimension_selection.R`: latent-dimension selection and ELBO.
