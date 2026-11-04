@@ -1112,25 +1112,14 @@ print(results_all)
 print(summary_grid)
 print(publication_table)
 
-save(
-  results_all,
-  prob_all_df,
-  summary_grid,
-  publication_table,
-  file = file.path(save_dir, "simulation_grid_final_results_with_FPCA_80var_logistic.RData")
-)
+#save(
+ # results_all,
+ # prob_all_df,
+ # summary_grid,
+ # publication_table,
+ # file = file.path(save_dir, "simulation_grid_final_results_with_FPCA_80var_logistic.RData")
+#)
 
-write.csv(
-  results_all,
-  file = file.path(save_dir, "all_replicate_results_with_FPCA_80var_logistic.csv"),
-  row.names = FALSE
-)
-
-write.csv(
-  summary_grid,
-  file = file.path(save_dir, "summary_results_with_FPCA_80var_logistic.csv"),
-  row.names = FALSE
-)
 
 write.csv(
   publication_table,
