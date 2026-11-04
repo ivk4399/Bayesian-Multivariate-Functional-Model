@@ -1,7 +1,5 @@
-# Dataset description and expected schema
+# Dataset description 
 
-**No original research dataset was supplied with `Code.Rmd`.** The files in
-`data/example/` are synthetic format demonstrations only.
 
 ## Main model inputs
 
