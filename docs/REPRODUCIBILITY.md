@@ -2,7 +2,7 @@
 
 ## Script inventory
 
-- `01_simulation_study.R`: true D=3 vs fitted D=1,3,5 latent dimension.
+- `01_simulation_study.R`:  D=1  latent dimension, K=3.
 - `02_misspecification_study.R`: true D=3 vs fitted D=1,3,5 latent dimension.
 - `03_main_model_tables.R`: real-data fit and model summaries for D=8.
 - `04_fold_level_cv_test.R`: fold-stratified cross-validation for D=8.
