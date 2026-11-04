@@ -28,6 +28,6 @@
 `Y_Curves[Time,N]`: trajectories; `ASD[I]`: diagnostic labels.
 
 ## Results
-Results are provided for a fit with D=8 latent dimentions.
+Classification performance results are provided for a fit with D=8 latent dimentions.
 
 
