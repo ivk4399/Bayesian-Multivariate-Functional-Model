@@ -1,4 +1,4 @@
-#Reproducibility and Numerical Variability
+# Reproducibility and Numerical Variability
 
 The proposed Bayesian multivariate functional model is estimated using mean-field automatic differentiation variational inference (ADVI), implemented through the rstan::vb() function.
 
