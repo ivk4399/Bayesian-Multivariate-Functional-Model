@@ -29,9 +29,7 @@
 `E[N]`: emotion index; `ID[N]`: participant index;
 `Y_Curves[Time,N]`: trajectories; `ASD[I]`: diagnostic labels.
 
-## Sharing decision
+## Results
+Results are provided for a fit with D=8 latent dimentions.
 
-Before depositing participant-level data, confirm consent, IRB approval,
-HIPAA/de-identification status, and any institutional or data-use restrictions.
-If not shareable, provide a controlled-access statement and release only
-approved synthetic examples and code.
+
