@@ -573,7 +573,7 @@ out_dir=file.path("results", "Main_Tables")
 write.csv(
   classification_table,
   file.path(out_dir,
-            "Classification_Performance_D8.csv"),
+            "Classification_Performance.csv"),
   row.names = FALSE
 )
 
