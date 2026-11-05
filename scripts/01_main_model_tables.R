@@ -36,7 +36,7 @@
 #
 # REPRODUCIBILITY
 # Run from the repository root:
-#   source("scripts/03_main_model_tables.R")
+#   source("scripts/01_main_model_tables.R")
 # Requires R packages: rstan, pROC, dplyr, tidyr, knitr, kableExtra.
 
 # The large fit_D8.RData object is generated locally but is not distributed
