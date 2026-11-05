@@ -27,7 +27,7 @@
 # REPRODUCIBILITY
 # Run from the repository root:
 #   source("scripts/05_fpca_cv.R")
-# Requires R packages: rstan, pROC, dplyr, tidyr, knitr, kableExtra.
+# Requires R packages: rstan, pROC, dplyr, tidyr, glmnet, e1071, randomForest.
 
 # NOTES
 # - This script performs one stratified five-fold CV run, not repeated CV.
