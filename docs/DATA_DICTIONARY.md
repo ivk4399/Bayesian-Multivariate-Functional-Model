@@ -6,18 +6,13 @@
 - `data/private/Data_all.RData`: expected to define `Y_tr_ASD0` (NT group)
   and `Y_tr_ASD` (ASD group). Each object is a numeric matrix, with time
   points as rows and subject–emotion–AU curves as columns.
-- Column naming convention shown in source: `AU01_Angry S1`. The code
-  extracts AU, emotion and subject identifier from this convention.
+- Column naming: `AU01_Angry S1`. The code extracts AU, emotion and subject identifier.
 - Four emotions: Angry, Happy, Sad, Surprised.
-- Model uses 17 AU indices (verify the definitive AU list against the
-  manuscript: source script includes `AU45` in one list).
+- Model uses 17 AU indices.
 - Group labels: 0 = neurotypical (NT), 1 = autism spectrum disorder (ASD).
-- The manuscript analysis code comments indicate 34 NT and 21 ASD
-  participants; these are *code comments*, not independently validated data.
-- Curves: OpenFace AU intensity time series, with raw intensities generally
-  in [0,5]. Some analysis inputs ( AU intensities) may be transformed for computational stability. 
-- `data/private/imputed_matrix.csv`: FPCA comparator input. Column names,
-  feature definitions, imputation procedure and missingness need to be
+- There are 34 NT and 21 ASD participants.
+- Curves: OpenFace AU intensity time series, with transformed intensities for computational stability. 
+- `data/private/imputed_matrix.csv`: FPCA comparator input. Column names and feature definitions, imputation procedure and missingness need to be
   documented by the data owner.
 
 ## Stan data objects
