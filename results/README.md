@@ -8,7 +8,7 @@ Although a fixed random seed (seed = 125) is specified to support reproducibilit
 
 ## Overview
 
-This directory contains the summary results from five-fold, subject-level stratified cross-validation of the proposed Bayesian multivariate functional model with eight latent dimensions (D = 8). The analysis evaluates classification performance in distinguishing children with autism spectrum disorder (ASD) from neurotypical (NT) children using facial Action Unit (AU) trajectories.
+This directory contains the summary results from five-fold, subject-level stratified cross-validation of the proposed Bayesian multivariate functional model with eight latent dimensions (D = 8). The analysis evaluates classification performance in distinguishing children with Autism Spectrum Disorder (ASD) from Neurotypical (NT) children using facial Action Unit (AU) trajectories.
 
 The analysis includes 55 participants (21 ASD and 34 NT). For each fold, the model is fitted using mean-field automatic differentiation variational inference (ADVI) on the training participants, and posterior predictions are generated for held-out participants.
 
@@ -26,14 +26,14 @@ The repository provides the R code necessary to reproduce the analysis, along wi
 
 The cross-validation analysis can be reproduced using:
 
-- **R script:** `scripts/04_fold_level_cv_test1.R`
+- **R script:** `scripts/04_fold_level_cv_test.R`
 - **Stan model:** `stan/STAN_file.stan`
 - **Input data:** `data/real/Data_all.RData`
 
 Run the analysis from the repository root:
 
 ```r
-source("scripts/04_fold_level_cv_test1.R")
+source("scripts/04_fold_level_cv_test.R")
 ```
 
 The script automatically generates the intermediate model fits, posterior predictions, and final summary results in:
