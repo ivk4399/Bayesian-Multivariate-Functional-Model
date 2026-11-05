@@ -33,7 +33,7 @@
 #   fit_file_index.RData                  - saved fold/fit index
 #   pred_by_draws_fold_1.RData ... pred_by_draws_fold_5.RData
 #   CV_predictions_by_draws_all_folds.RData
-#   CV_Extended_Summary_Table_D8.csv     - final summary table
+#   CV_Extended_Summary_Table.csv     - final summary table
 #
 # REPRODUCIBILITY AND STORAGE
 # Run from the repository root:
