@@ -1,5 +1,5 @@
 # ============================================================================
-# 05_fpca_cv.R — FPCA-based comparator classifiers: five-fold cross-validation
+# 03_fpca_cv.R — FPCA-based comparator classifiers: five-fold cross-validation
 # ============================================================================
 # PURPOSE
 # Compare five classifiers using the supplied imputed FPCA-score dataset to
