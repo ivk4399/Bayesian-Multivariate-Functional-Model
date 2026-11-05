@@ -1,6 +1,50 @@
-# 03 Main Model Tables
+# ============================================================================
+# 01_main_model_tables.R — Main empirical model and results tables (D = 8)
+# ============================================================================
+# PURPOSE
+# Fit the Bayesian multivariate functional model to transformed facial Action
+# Unit (AU) trajectories and generate the main empirical summary tables.
+# This is an IN-SAMPLE analysis; held-out prediction is evaluated separately
+# in scripts/02_fold_level_cv_test.R.
+#
+# STUDY DATA
+# 55 children: 34 neurotypical (NT; ASD = 0) and 21 with autism spectrum
+# disorder (ASD; ASD = 1). The data include 17 facial AUs, four emotions
+# (Angry, Happy, Sad, Surprised), and 232 time points per trajectory.
+#
+# WHAT THIS SCRIPT DOES
+# 1. Loads transformed AU trajectories and constructs subject/AU/emotion IDs.
+# 2. Builds the input data list required by the Stan model for D = 8.
+# 3. Compiles the Stan model and fits it using mean-field ADVI (rstan::vb).
+# 4. Summarizes posterior logistic coefficients and their credible intervals.
+# 5. Summarizes posterior ASD probabilities separately for NT and ASD groups.
+# 6. Evaluates approximate orthonormality of the latent basis using Gram
+#    matrix diagnostics.
+# 7. Computes training-sample AUC, accuracy, sensitivity, specificity, and
+#    balanced accuracy using posterior mean probabilities (cutoff = 0.5).
+#
+# REQUIRED INPUTS (paths relative to repository root)
+#   data/real/Data_all.RData    Transformed AU data
+#   stan/STAN_file.stan        Bayesian functional model specification
+#
+# OUTPUTS (automatically saved to results/Main_Tables/)
+#   fit_D8.RData                              Large fitted Stan object
+#   Table1_Logistic_Coefficients.csv         Posterior coefficient summaries
+#   Table2_Posterior_ASD_Probability_Summary.csv  Group probability summaries
+#   Table3_Gram_Diagnostics.csv              Latent-basis diagnostics
+#   Classification_Performance.csv          In-sample classification metrics
+#
+# REPRODUCIBILITY
+# Run from the repository root:
+#   source("scripts/03_main_model_tables.R")
+# Requires R packages: rstan, pROC, dplyr, tidyr, knitr, kableExtra.
 
-# Run from repository root. All outputs are written to results/Main_Tables/.
+# The large fit_D8.RData object is generated locally but is not distributed
+# in the public GitHub repository.
+
+# Re-fitting can be computationally intensive, and small numerical variation
+# across software environments is possible.
+# ============================================================================
 
 library(rstan)
 library(pROC)
