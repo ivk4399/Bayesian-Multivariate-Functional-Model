@@ -1,6 +1,6 @@
 # 03 Main Model Tables
 
-# Run from repository root. Outputs are written to results/.
+# Run from repository root. All outputs are written to results/Main_Tables/.
 
 library(rstan)
 library(pROC)
@@ -10,6 +10,11 @@ library(dplyr)
 library(tidyr)
 library(knitr)
 library(kableExtra)
+
+# Output directory for the fitted Stan model and all CSV tables
+out_dir <- file.path("results", "Main_Tables")
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
 
 
 #Define Aus names:
@@ -176,7 +181,7 @@ stan_data_D8 <- make_stan_data_D(full_parsed, AU_names, D = 8)
                      seed = 125)
  
  #Change "file" directory if needed:
-save(fit_D8, file = file.path("results", "fit_D8.RData"))
+save(fit_D8, file = file.path(out_dir, "fit_D8.RData"))
 
 
  
@@ -340,8 +345,7 @@ table1_alpha <- make_table1_alpha(fit_list)
 
 print(table1_alpha)
 
-#Change out_dir if needed:
-out_dir=file.path("results", "Main_Tables")
+# Output directory defined at the beginning of this script.
 
 write.csv(
   table1_alpha,
@@ -568,13 +572,10 @@ print(classification_table)
 #------------------------------------------------------------
 # Export CSV
 #------------------------------------------------------------
-out_dir=file.path("results", "Main_Tables")
-
 write.csv(
   classification_table,
   file.path(out_dir,
             "Classification_Performance.csv"),
   row.names = FALSE
 )
-
 
