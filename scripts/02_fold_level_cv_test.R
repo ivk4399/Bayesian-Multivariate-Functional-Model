@@ -1,11 +1,53 @@
-#What the Code does:
-#a)Creates the stratified five-fold subject split.
-#b)Fits the D=8 Stan model five times.
-#c)Saves one training fit for each held-out fold.
-#d)Loads each fit and estimates latent traits for held-out subjects.
-#e)Generates posterior predictive trajectories.
-#f)Constructs 50%, 80%, and 95% posterior predictive intervals.
-#g)Produces a CSV with one row for every:Fold×Subject×Group×Emotion×AU.
+# =============================================================================
+# 02_fold_level_cv_test1.R
+# Five-Fold Cross-Validation of the Bayesian Multivariate Functional Model
+# =============================================================================
+# PURPOSE
+# Evaluate held-out ASD versus neurotypical (NT) classification using a
+# Bayesian multivariate functional model with D = 8 latent dimensions.
+# The analysis uses 55 participants (21 ASD and 34 NT), facial Action Unit
+# trajectories for 17 AUs, four emotions, and 232 time points per curve.
+#
+# ANALYSIS WORKFLOW
+# 1. Load transformed facial AU trajectories and construct Stan inputs.
+# 2. Create five stratified, subject-level folds (seed = 123), ensuring that
+#    each participant is held out once and that diagnostic groups are
+#    represented in each fold.
+# 3. Fit the Stan model independently to each training fold using mean-field
+#    automatic differentiation variational inference (ADVI).
+# 4. For each held-out participant, estimate latent subject traits from their
+#    observed AU trajectories, conditional on the training-fold fit, using
+#    posterior draws and a Woodbury-based covariance calculation.
+# 5. Calculate posterior ASD probabilities for held-out participants.
+# 6. Summarize fold-specific AUC, accuracy, sensitivity, specificity, and
+#    balanced accuracy at a classification threshold of 0.5.
+# 7. Summarize group-specific posterior ASD probabilities and logistic
+#    regression coefficients; export the extended cross-validation table.
+#
+# INPUTS (paths relative to repository root)
+#   data/real/Data_all.RData  - transformed AU trajectories
+#   stan/STAN_file.stan      - Bayesian model specification
+#
+# OUTPUTS (generated in results/Main_Tables/CV_test/)
+#   fit_fold_1.RData ... fit_fold_5.RData  - training-fold Stan fits
+#   fit_file_index.RData                  - saved fold/fit index
+#   pred_by_draws_fold_1.RData ... pred_by_draws_fold_5.RData
+#   CV_predictions_by_draws_all_folds.RData
+#   CV_Extended_Summary_Table_D8.csv     - final summary table
+#
+# REPRODUCIBILITY AND STORAGE
+# Run from the repository root:
+#   source("scripts/04_fold_level_cv_test1.R")
+# The large intermediate .RData objects are generated locally and are not
+# distributed through the public GitHub repository; the summary CSV may be
+# shared. Fitting five Stan models can be computationally intensive.
+#
+# INTERPRETATION
+# Classification metrics are based on held-out participants. Group-level
+# probability SDs describe variation across held-out participants; coefficient
+# SDs describe variation across fold-specific posterior means. 
+# =============================================================================
+
 
 library(rstan)
 library(pROC)
