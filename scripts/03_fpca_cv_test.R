@@ -16,7 +16,7 @@
 #    accuracy, sensitivity, specificity, and balanced accuracy.
 # 6. Summarize performance as the mean (SD) across the five folds, and
 #    summarize held-out ASD probabilities separately for NT and ASD groups.
-# 7. Export only the final publication table (performance and group probabilities).
+# 7. Export the final publication table (performance and group probabilities).
 #
 # INPUT (run this script from the GitHub repository root)
 #   data/real/imputed_matrix.csv
