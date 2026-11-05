@@ -37,7 +37,7 @@
 #
 # REPRODUCIBILITY AND STORAGE
 # Run from the repository root:
-#   source("scripts/04_fold_level_cv_test1.R")
+#   source("scripts/04_fold_level_cv_test.R")
 # The large intermediate .RData objects are generated locally and are not
 # distributed through the public GitHub repository; the summary CSV may be
 # shared. Fitting five Stan models can be computationally intensive.
