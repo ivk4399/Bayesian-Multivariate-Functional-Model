@@ -23,7 +23,7 @@
 # 7. Computes training-sample AUC, accuracy, sensitivity, specificity, and
 #    balanced accuracy using posterior mean probabilities (cutoff = 0.5).
 #
-# REQUIRED INPUTS (paths relative to repository root)
+# INPUTS (paths relative to repository root)
 #   data/real/Data_all.RData    Transformed AU data
 #   stan/STAN_file.stan        Bayesian functional model specification
 #
