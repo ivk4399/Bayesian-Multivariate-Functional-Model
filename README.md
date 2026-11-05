@@ -8,9 +8,6 @@ children with autism spectrum disorder (ASD) and neurotypical (NT) children
 and examines diagnostic classification, predictive performance and
 AU–emotion patterns.
 
-> **Status:** The original Stan model is included. The original empirical
-> datasets (`Data_all.RData` and `imputed_matrix.csv`) are restricted and
-> **will not be shared**. 
 
 ## Contents
 
