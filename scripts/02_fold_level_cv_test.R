@@ -1,5 +1,5 @@
 # =============================================================================
-# 02_fold_level_cv_test1.R
+# 02_fold_level_cv_test.R
 # Five-Fold Cross-Validation of the Bayesian Multivariate Functional Model
 # =============================================================================
 # PURPOSE
