@@ -18,24 +18,20 @@
 #    summarize held-out ASD probabilities separately for NT and ASD groups.
 # 7. Export the final publication table (performance and group probabilities).
 #
-# INPUT (run this script from the GitHub repository root)
+# INPUT (paths relative to repository root)
 #   data/real/imputed_matrix.csv
-#   Required columns: ASD, Subject_ID, and numeric predictor columns.
+
+# OUTPUT FILES (automatically saved to results/Main_Tables/FPCA_cv_test)
+#  FPCA_CV_publication_table_final.csv — performance + group probabilities
 #
-# OUTPUT DIRECTORY (created automatically)
-#   results/Main_Tables/FPCA_cv_test/
-# OUTPUT FILES
-#   FPCA_CV_publication_table_final.csv — performance + group probabilities
-#
-# REPRODUCE
+# REPRODUCIBILITY
+# Run from the repository root:
 #   source("scripts/05_fpca_cv.R")
-#
+# Requires R packages: rstan, pROC, dplyr, tidyr, knitr, kableExtra.
+
 # NOTES
 # - This script performs one stratified five-fold CV run, not repeated CV.
-# - Input FPCA features are loaded as precomputed; their derivation and any
-#   preprocessing performed before this script are not reproduced here.
-# - To compare exactly the same participant folds with the Bayesian analysis,
-#   confirm that dataset row order and diagnostic labels align between scripts.
+# - Input FPCA features are loaded as precomputed.
 # - Intermediate predictions and fold metrics are calculated in memory only;
 #   no intermediate tables or fitted model objects are saved.
 # ============================================================================
