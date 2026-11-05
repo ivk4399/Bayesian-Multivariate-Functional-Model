@@ -27,7 +27,6 @@
 `E[N]`: emotion index; `ID[N]`: participant index;
 `Y_Curves[Time,N]`: trajectories; `ASD[I]`: diagnostic labels.
 
-## Results
-Classification performance results are provided for a fit with D=8 latent dimentions.
+
 
 
