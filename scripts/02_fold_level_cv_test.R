@@ -39,13 +39,9 @@
 # Run from the repository root:
 #   source("scripts/04_fold_level_cv_test.R")
 # The large intermediate .RData objects are generated locally and are not
-# distributed through the public GitHub repository; the summary CSV may be
-# shared. Fitting five Stan models can be computationally intensive.
+# distributed through the public GitHub repository.
+# Fitting five Stan models can be computationally intensive.
 #
-# INTERPRETATION
-# Classification metrics are based on held-out participants. Group-level
-# probability SDs describe variation across held-out participants; coefficient
-# SDs describe variation across fold-specific posterior means. 
 # =============================================================================
 
 
