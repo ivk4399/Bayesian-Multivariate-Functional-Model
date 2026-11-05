@@ -28,7 +28,7 @@
 #   data/real/Data_all.RData  - transformed AU trajectories
 #   stan/STAN_file.stan      - Bayesian model specification
 #
-# OUTPUTS (generated in results/Main_Tables/CV_test/)
+# OUTPUTS (automatically saved to results/Main_Tables/CV_test/)
 #   fit_fold_1.RData ... fit_fold_5.RData  - training-fold Stan fits
 #   fit_file_index.RData                  - saved fold/fit index
 #   pred_by_draws_fold_1.RData ... pred_by_draws_fold_5.RData
