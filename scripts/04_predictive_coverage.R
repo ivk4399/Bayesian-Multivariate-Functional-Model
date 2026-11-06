@@ -40,7 +40,7 @@
 # REPRODUCIBILITY NOTES
 #   Stan fold fits are written to a temporary working directory and removed
 #   after successful execution (or on error); only the two CSVs are retained.
-#   This workflow is computationally intensive. Held-out latent traits are
+#   Re-fitting is computationally intensive. Held-out latent traits are
 #   estimated using the held-out observed curves, so these are conditional
 #   trajectory predictive-coverage checks, NOT predictions for unseen curves
 #   without conditioning on the participant's observed trajectory data.
