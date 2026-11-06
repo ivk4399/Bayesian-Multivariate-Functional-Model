@@ -28,7 +28,8 @@
 # Run from the repository root:
 #   source("scripts/05_fpca_cv.R")
 # Requires R packages: rstan, pROC, dplyr, tidyr, glmnet, e1071, randomForest.
-
+# Re-fitting can be computationally intensive, and small numerical variation
+# across software environments is possible.
 # NOTES
 # - This script performs one stratified five-fold CV run, not repeated CV.
 # - Input FPCA features are loaded as precomputed.
