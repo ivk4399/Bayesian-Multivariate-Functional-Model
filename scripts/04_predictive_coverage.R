@@ -20,6 +20,10 @@
 #   7. Aggregate coverage over time points for each diagnostic group, emotion,
 #      and AU; produce exactly TWO publication-ready summary tables.
 #
+# INPUTS (paths relative to repository root)
+#   stan/STAN_file.stan
+#   data/coverage/full_parsed.RData
+#
 # OUTPUTS (results/Coverage/)
 #   Table1_Overall_Group_Coverage_Emotion_AU.csv
 #      Group-specific mean (SD) of pooled 50%, 80%, and 95% coverage across
@@ -27,9 +31,6 @@
 #   Table2_Emotion_AU_95_Coverage.csv
 #      Pooled pointwise 95% coverage (%) for each AU, emotion, and group.
 #
-# INPUTS
-#   stan/STAN_file.stan
-#   data/coverage/full_parsed.RData
 # 
 # REQUIRED R PACKAGES: rstan, dplyr, tidyr
 #
