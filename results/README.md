@@ -591,7 +591,7 @@ The posterior draws and intermediate importance calculations are processed in me
 
 ## Notes
 
-This analysis interprets four selected latent traits within a single D=8 model. The dimension labels D3, D6, D7, and D8 do not refer to four independently fitted models.
+This analysis interprets four selected latent traits within a single D=8 model. The dimension labels 3, 6, 7, and 8 do not refer to four independently fitted models.
 
 The importance analysis is complementary to the latent dimension selection, ASD classification, and posterior predictive coverage analyses.
 
