@@ -53,7 +53,7 @@ The data are subsequently converted into the structure required by the Stan mode
 
 ### `full_parsed.RData`
 
-This file contains a prepared representation of the facial AU data for Bayesian model fitting.
+This file contains a prepared representation of the facial AU data for Bayesian model fitting based on `Data_all.RData` file.
 
 The `full_parsed` object organizes the functional observations and their corresponding participant, emotion, and AU indices into a structure suitable for Stan.
 
