@@ -1,6 +1,6 @@
 # Copyright and Code Usage
 
-Copyright © 2026. All rights reserved.
+Copyright © 2026 University of Louisville. All rights reserved.
 
 This repository contains research code developed for the manuscript "Bayesian Latent Functional Model for Facial Action-Unit Trajectories."
 
