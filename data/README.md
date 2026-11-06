@@ -49,8 +49,8 @@ The data are subsequently converted into the structure required by the Stan mode
 - ASD classification analyses
 
 **Associated scripts:**
-- `scripts/03_main_model_tables_github_commented.R`
-- `scripts/04_fold_level_cv_test1_commented.R`
+- `scripts/03_main_model_tables.R`
+- `scripts/04_fold_level_cv_test.R`
 
 ### `full_parsed.RData`
 
@@ -74,7 +74,7 @@ The prepared object provides a consistent representation of the functional data 
 
 ### `imputed_matrix.csv`
 
-This file contains the imputed facial AU data used in the FPCA-based comparison analysis.
+This file contains the facial AU data used in the FPCA-based comparison analysis.
 
 The FPCA approach provides an alternative representation of the functional trajectories using principal component scores, which can subsequently be incorporated into classification models.
 
@@ -84,7 +84,7 @@ The FPCA approach provides an alternative representation of the functional traje
 - Comparison with the proposed Bayesian multivariate functional model
 
 **Associated script:**
-- `scripts/05_fpca_cv_github_commented.R`
+- `scripts/03_fpca_cv_test.R`
 
 ## 2. `data/elbow/` — Latent Dimension Selection
 
@@ -94,26 +94,20 @@ This directory contains the prepared input data and predefined cross-validation 
 
 This file contains the `full_parsed` object used for fitting the Bayesian model under different latent dimensions.
 
-The analysis evaluates the candidate dimensions
-
-\[
-D\in\{3,5,8,10,12\}.
-\]
-
 For each candidate dimension, the model is fitted using mean-field automatic differentiation variational inference (ADVI).
 
 The evidence lower bound (ELBO) is calculated to compare the candidate model configurations.
 
-The same prepared dataset is also used to fit the final \(D=8\) model for latent importance analysis.
+The same prepared dataset is also used to fit the final D=8 model for latent importance analysis.
 
 **Used for:**
 - ELBO-based latent dimension selection
 - Supplementary held-out ASD classification evaluation
-- Latent importance analysis for dimensions 3, 6, 7, and 8 within the fitted \(D=8\) model
+- Latent importance analysis for dimensions 3, 6, 7, and 8 within the fitted (D=8) model
 
 **Associated scripts:**
-- `scripts/05_elbo_dimension_selection_summary.R`
-- `scripts/06_latent_importance_github_elbow_only.R`
+- `scripts/05_elbo_dimension_selection.R`
+- `scripts/06_latent_importance.R`
 
 ### `folds.RData`
 
@@ -126,7 +120,7 @@ The same fixed split is used across candidate dimensions to ensure that differen
 The ELBO is evaluated using the training data, while classification metrics are calculated using the held-out participants.
 
 **Associated script:**
-- `scripts/05_elbo_dimension_selection_summary.R`
+- `scripts/05_elbo_dimension_selection.R`
 
 ## 3. `data/coverage/` — Posterior Predictive Coverage
 
@@ -142,25 +136,11 @@ Coverage is assessed separately for ASD and NT participants across the four emot
 
 The analysis evaluates nominal predictive interval levels of 50%, 80%, and 95%.
 
-### `full_parsed.rds`
-
-This file provides a serialized R representation of the prepared `full_parsed` object.
-
-It can be loaded directly using:
-
-```r
-full_parsed <- readRDS(
-  "data/coverage/full_parsed.rds"
-)
-```
-
 The corresponding `.RData` file can be loaded using:
 
 ```r
 load("data/coverage/full_parsed.RData")
 ```
-
-Both formats are supported by the coverage analysis script. The `.rds` file is preferred when available.
 
 **Used for:**
 - Posterior predictive interval construction
@@ -169,7 +149,7 @@ Both formats are supported by the coverage analysis script. The `.rds` file is p
 - Emotion–AU-specific predictive coverage assessment
 
 **Associated script:**
-- `scripts/06_predictive_coverage_two_tables_github.R`
+- `scripts/04_predictive_coverage.R`
 
 ## Facial Action Units and Emotion Categories
 
@@ -188,49 +168,6 @@ Together, these define 68 emotion–AU combinations.
 
 The numerical encoding of emotions and AUs in the prepared data must match the order expected by the corresponding analysis scripts.
 
-**Important:** The scripts label the seventeenth AU as `AU45`. This mapping should be verified against the original data dictionary before finalizing the public release.
-
-## Data Preparation and Model Inputs
-
-The Bayesian multivariate functional model represents the observed AU intensity trajectories using a shared functional basis and participant-level latent traits.
-
-For participant \(i\), emotion \(j\), and AU \(k\), the model is expressed as
-
-\[
-\mathbf{Y}_{ijk}
-=
-\mathbf{f}_0
-+
-\mathbf{F}_{\star}
-\widetilde{\boldsymbol{\lambda}}_{ijk}
-+
-\boldsymbol{\varepsilon}_{ijk},
-\]
-
-where the latent scores are modeled as
-
-\[
-\widetilde{\boldsymbol{\lambda}}_{ijk}
-=
-\boldsymbol{\xi}_{jk}
-+
-\mathbf{B}_{jk}\boldsymbol{\theta}_i
-+
-\boldsymbol{\eta}_{ijk}.
-\]
-
-The prepared `full_parsed` datasets provide the observed trajectories and indexing variables required to construct the Stan model inputs.
-
-The binary diagnostic outcome is modeled through logistic regression:
-
-\[
-\operatorname{logit}(p_i)
-=
-\alpha_0+
-\boldsymbol{\alpha}^{\top}\boldsymbol{\theta}_i.
-\]
-
-The model uses participant-level latent traits to characterize variation in facial expression trajectories and investigate their association with ASD classification.
 
 ## Data Files and Analysis Outputs
 
@@ -244,14 +181,12 @@ The model uses participant-level latent traits to characterize variation in faci
 
 ## Data Availability and Reproducibility
 
-The empirical datasets contain research data derived from observations of child participants and may be subject to institutional data-sharing restrictions.
+The original empirical datasets contain research data derived from observations of child participants and may be subject to institutional data-sharing restrictions.
 
-The original participant-level data and restricted derivatives should not be uploaded to a public GitHub repository without appropriate authorization.
-
-The repository is designed to provide analysis scripts, Stan model specifications, and reproducibility documentation while allowing authorized researchers to supply the required datasets locally.
+The repository is designed to provide analysis scripts, Stan model specifications, and reproducibility documentation.
 
 Large fitted Stan objects are not treated as input datasets and are not required to be stored in the `data/` directory. Where supported by the scripts, these model fits are regenerated directly from the prepared input data.
 
 The analyses should be executed from the repository root so that relative input paths resolve correctly.
 
-**Note:** This documentation describes the data files and their expected contents based on the analysis scripts. It does not independently verify that every `.RData` file contains the same observations or preprocessing steps. The equivalence of the prepared files across directories should be confirmed before describing them as interchangeable.
+
