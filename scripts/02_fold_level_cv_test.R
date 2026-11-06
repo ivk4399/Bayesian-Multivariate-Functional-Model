@@ -8,7 +8,7 @@
 # The analysis uses 55 participants (21 ASD and 34 NT), facial Action Unit
 # trajectories for 17 AUs, four emotions, and 232 time points per curve.
 #
-# WHAT THE SCRIPT DOES
+# ANALYSIS WORKFLOW
 # 1. Load transformed facial AU trajectories and construct Stan inputs.
 # 2. Create five stratified, subject-level folds (seed = 123), ensuring that
 #    each participant is held out once and that diagnostic groups are
