@@ -342,11 +342,7 @@ This directory contains the final results of the latent dimension selection anal
 
 The purpose of this analysis is to evaluate alternative latent dimensions and select an appropriate number of latent factors for representing coordinated facial expression patterns across emotions and AUs.
 
-Five candidate latent dimensions were evaluated:
-
-\[
-D \in \{3,5,8,10,12\}.
-\]
+Five candidate latent dimensions were evaluated: D=3,5,6,10,12
 
 For each candidate dimension, the Bayesian model was fitted using mean-field automatic differentiation variational inference (ADVI). Model fit was assessed using the evidence lower bound (ELBO), with held-out classification performance calculated as a supplementary evaluation.
 
@@ -360,7 +356,7 @@ The analysis generates exactly one final CSV file:
 
 This table summarizes model fit and classification performance for each candidate latent dimension.
 
-Each row corresponds to one value of \(D\), with columns reporting ELBO-based model fit statistics and held-out classification metrics.
+Each row corresponds to one value of D, with columns reporting ELBO-based model fit statistics and held-out classification metrics.
 
 | Column | Description |
 |---|---|
@@ -396,35 +392,15 @@ The same model structure and inference settings are used across candidate dimens
 
 ## Model Selection Criterion
 
-The primary criterion for selecting the latent dimension is the mean ELBO across the final five recorded evaluations:
-
-\[
-\overline{\mathrm{ELBO}}_D
-=
-\frac{1}{m}
-\sum_{r=1}^{m}
-\mathrm{ELBO}_{D,R_D-m+r},
-\]
-
-where \(R_D\) is the number of recorded ELBO evaluations for dimension \(D\), and \(m=\min(5,R_D)\).
-
-The selected latent dimension is
-
-\[
-D^* =
-\underset{D \in \{3,5,8,10,12\}}{\arg\max}
-\ \overline{\mathrm{ELBO}}_D.
-\]
-
-A larger ELBO indicates a better variational objective value, balancing model fit against the divergence between the variational approximation and the posterior distribution.
+The primary criterion for selecting the latent dimension is the mean ELBO across the final five recorded evaluations. A larger ELBO indicates a better variational objective value, balancing model fit against the divergence between the variational approximation and the posterior distribution.
 
 Averaging the final five evaluations reduces sensitivity to fluctuations in individual ELBO estimates near the end of optimization.
 
-Held-out classification metrics are reported as supplementary measures and are not used as the primary dimension-selection criterion.
+Held-out classification metrics are reported as supplementary measures. AUC is also considered as the dimension-selection criterion.
 
 ## Interpretation of Results
 
-The ELBO statistics provide a basis for comparing the candidate latent dimensions under the specified variational inference procedure.
+The ELBO statistics and AUC provide a basis for comparing the candidate latent dimensions under the specified variational inference procedure.
 
 - **ELBO_tail_mean:** The primary comparison statistic. Higher values are preferred.
 - **ELBO_tail_sd:** Describes variability among the final recorded ELBO evaluations. Smaller values suggest greater stability of the recorded objective values, although they do not independently establish convergence.
@@ -444,11 +420,11 @@ The numerical results in `D_selection_summary.csv` should be consulted to identi
 
 **The script generates only the final publication-ready CSV table, `D_selection_summary.csv`. Intermediate ELBO trajectories, posterior draws, subject-level predictions, and classification calculations are processed during execution but are not exported as separate files.**
 
-Intermediate Stan model fits are not retained because their large file sizes make them unsuitable for inclusion in the GitHub repository. This approach keeps the repository lightweight while preserving reproducibility through the provided R script, prepared input data, and Stan model specification.
+Intermediate Stan model fits are not retained because their large file sizes make them unsuitable for inclusion in the GitHub repository. 
 
 ## Reproducibility
 
-**Analysis script:** `scripts/05_elbo_dimension_selection.R`
+**Analysis script:** `scripts/05_elbo_dimension.R`
 
 **Stan model:** `stan/STAN_file.stan`
 
@@ -456,7 +432,7 @@ Intermediate Stan model fits are not retained because their large file sizes mak
 - `data/elbow/full_parsed.RData`
 - `data/elbow/folds.RData`
 
-**Related prepared data directory:** `data/real/`
+**Related data directory:** `data/real/`
 
 **Output directory:** `results/elbow/`
 
@@ -481,10 +457,10 @@ The analysis uses the following settings:
 Run the analysis from the repository root:
 
 ```r
-source("scripts/05_elbo_dimension_selection.R")
+source("scripts/05_elbo_dimension.R")
 ```
 
-The script requires the R packages `rstan` and `pROC`, the prepared input data, and the Stan model specification.
+The script requires the R packages `rstan` and `pROC`, the input data, and the Stan model specification.
 
 ## Notes
 
