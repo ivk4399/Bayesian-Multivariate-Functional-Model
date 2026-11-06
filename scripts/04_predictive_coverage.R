@@ -27,7 +27,7 @@
 # OUTPUTS (automatically saved to results/Coverage/)
 #   Table1_Overall_Group_Coverage_Emotion_AU.csv
 #      Group-specific mean (SD) of pooled 50%, 80%, and 95% coverage across
-#      68 emotion-by-AU combinations. SD is across combinations, NOT subjects.
+#      emotion-by-AU combinations. SD is across combinations, NOT subjects.
 #   Table2_Emotion_AU_95_Coverage.csv
 #      Pooled pointwise 95% coverage (%) for each AU, emotion, and group.
 #
