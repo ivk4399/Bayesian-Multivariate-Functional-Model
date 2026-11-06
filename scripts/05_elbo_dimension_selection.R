@@ -1,5 +1,5 @@
 # ============================================================================
-# 05_elbo_dimension_selection_summary.R
+# 05_elbo_dimension_selection.R
 # Bayesian Multivariate Functional Model: Latent Dimension Selection
 # ============================================================================
 # PURPOSE
@@ -36,7 +36,7 @@
 #   deleted after execution. Only the final summary CSV is retained.
 #
 # RUN FROM REPOSITORY ROOT
-#   source("scripts/05_elbo_dimension_selection_summary.R")
+#   source("scripts/05_elbo_dimension_selection.R")
 # ============================================================================
 
 suppressPackageStartupMessages({
