@@ -24,7 +24,7 @@
 #   stan/STAN_file.stan
 #   data/coverage/full_parsed.RData
 #
-# OUTPUTS (results/Coverage/)
+# OUTPUTS (automatically saved to results/Coverage/)
 #   Table1_Overall_Group_Coverage_Emotion_AU.csv
 #      Group-specific mean (SD) of pooled 50%, 80%, and 95% coverage across
 #      68 emotion-by-AU combinations. SD is across combinations, NOT subjects.
