@@ -333,3 +333,161 @@ Empirical coverage measures the proportion of observed AU intensity values conta
 Coverage close to the nominal level indicates agreement between the predictive interval and the observed trajectories at that interval level. Coverage below the nominal level suggests that the predictive intervals may be too narrow or that the model does not fully capture the observed variability. Coverage above the nominal level may indicate comparatively wide predictive intervals.
 
 These results provide a descriptive assessment of the Bayesian multivariate functional model's conditional predictive performance across diagnostic groups, emotions, and facial AUs.
+
+# Latent Dimension Selection Results
+
+## Overview
+
+This directory contains the final results of the latent dimension selection analysis for the Bayesian multivariate functional model of facial Action Unit (AU) intensity trajectories.
+
+The purpose of this analysis is to evaluate alternative latent dimensions and select an appropriate number of latent factors for representing coordinated facial expression patterns across emotions and AUs.
+
+Five candidate latent dimensions were evaluated:
+
+\[
+D \in \{3,5,8,10,12\}.
+\]
+
+For each candidate dimension, the Bayesian model was fitted using mean-field automatic differentiation variational inference (ADVI). Model fit was assessed using the evidence lower bound (ELBO), with held-out classification performance calculated as a supplementary evaluation.
+
+All candidate models were evaluated using the same fixed training and held-out subject split to ensure comparability across dimensions.
+
+## Output File
+
+The analysis generates exactly one final CSV file:
+
+### `D_selection_summary.csv`
+
+This table summarizes model fit and classification performance for each candidate latent dimension.
+
+Each row corresponds to one value of \(D\), with columns reporting ELBO-based model fit statistics and held-out classification metrics.
+
+| Column | Description |
+|---|---|
+| `D` | Number of latent dimensions |
+| `ELBO_last` | ELBO at the final recorded evaluation |
+| `ELBO_tail_mean` | Mean ELBO across the final five recorded evaluations |
+| `ELBO_tail_sd` | Standard deviation of the final five ELBO evaluations |
+| `ELBO_max` | Maximum recorded ELBO |
+| `ELBO_n` | Number of recorded ELBO evaluations |
+| `AUC` | Area under the ROC curve for held-out ASD classification |
+| `Accuracy` | Proportion of correctly classified held-out participants |
+| `Sensitivity` | Proportion of ASD participants correctly classified |
+| `Specificity` | Proportion of NT participants correctly classified |
+| `Balanced_Accuracy` | Average of sensitivity and specificity |
+
+ELBO values are reported on the log scale, while classification metrics range from 0 to 1.
+
+## Statistical Procedure
+
+The latent dimension selection analysis follows these steps:
+
+1. Load the prepared multivariate functional dataset and predefined subject-level cross-validation folds.
+2. Select the first predefined fold as the held-out sample and use the remaining participants for model fitting.
+3. Keep the training and held-out subject assignments identical across all candidate dimensions.
+4. Fit the Bayesian multivariate functional model separately for each value of \(D\) using mean-field ADVI.
+5. Extract the ELBO trajectory generated during variational optimization.
+6. Calculate the final ELBO, mean and standard deviation of the final five ELBO evaluations, maximum ELBO, and number of ELBO evaluations.
+7. Estimate latent traits for held-out participants conditional on their observed facial AU trajectories.
+8. Generate posterior ASD classification probabilities and calculate AUC, accuracy, sensitivity, specificity, and balanced accuracy.
+9. Combine the results across all candidate dimensions into one summary table.
+
+The same model structure and inference settings are used across candidate dimensions, with only the latent dimension and associated parameter dimensions changing.
+
+## Model Selection Criterion
+
+The primary criterion for selecting the latent dimension is the mean ELBO across the final five recorded evaluations:
+
+\[
+\overline{\mathrm{ELBO}}_D
+=
+\frac{1}{m}
+\sum_{r=1}^{m}
+\mathrm{ELBO}_{D,R_D-m+r},
+\]
+
+where \(R_D\) is the number of recorded ELBO evaluations for dimension \(D\), and \(m=\min(5,R_D)\).
+
+The selected latent dimension is
+
+\[
+D^* =
+\underset{D \in \{3,5,8,10,12\}}{\arg\max}
+\ \overline{\mathrm{ELBO}}_D.
+\]
+
+A larger ELBO indicates a better variational objective value, balancing model fit against the divergence between the variational approximation and the posterior distribution.
+
+Averaging the final five evaluations reduces sensitivity to fluctuations in individual ELBO estimates near the end of optimization.
+
+Held-out classification metrics are reported as supplementary measures and are not used as the primary dimension-selection criterion.
+
+## Interpretation of Results
+
+The ELBO statistics provide a basis for comparing the candidate latent dimensions under the specified variational inference procedure.
+
+- **ELBO_tail_mean:** The primary comparison statistic. Higher values are preferred.
+- **ELBO_tail_sd:** Describes variability among the final recorded ELBO evaluations. Smaller values suggest greater stability of the recorded objective values, although they do not independently establish convergence.
+- **ELBO_last:** The final recorded ELBO estimate.
+- **ELBO_max:** The largest recorded ELBO estimate during optimization.
+- **AUC:** Measures the ability of the model to distinguish ASD from NT participants using posterior classification probabilities.
+- **Accuracy, sensitivity, and specificity:** Describe classification performance at the prespecified probability threshold of 0.5.
+- **Balanced accuracy:** Summarizes classification performance while giving equal weight to ASD and NT classification rates.
+
+Because the held-out participants' observed AU trajectories are used to estimate their latent traits, the classification metrics represent performance conditional on those observed trajectories.
+
+The results are based on one fixed subject-level split rather than an average across all five cross-validation folds. Consequently, the classification metrics may be sensitive to the particular held-out participants.
+
+The numerical results in `D_selection_summary.csv` should be consulted to identify the dimension with the highest final mean ELBO. The analysis procedure alone does not establish which dimension is optimal.
+
+## Output Management
+
+**The script generates only the final publication-ready CSV table, `D_selection_summary.csv`. Intermediate ELBO trajectories, posterior draws, subject-level predictions, and classification calculations are processed during execution but are not exported as separate files.**
+
+Intermediate Stan model fits are not retained because their large file sizes make them unsuitable for inclusion in the GitHub repository. This approach keeps the repository lightweight while preserving reproducibility through the provided R script, prepared input data, and Stan model specification.
+
+## Reproducibility
+
+**Analysis script:** `scripts/05_elbo_dimension_selection.R`
+
+**Stan model:** `stan/STAN_file.stan`
+
+**Input files:**
+- `data/elbow/full_parsed.RData`
+- `data/elbow/folds.RData`
+
+**Related prepared data directory:** `data/real/`
+
+**Output directory:** `results/elbow/`
+
+The analysis uses the following settings:
+
+| Parameter | Specification |
+|---|---|
+| Candidate dimensions | 3, 5, 8, 10, 12 |
+| Validation design | One fixed subject-level training/held-out split |
+| Held-out sample | First predefined fold |
+| Inference method | Mean-field ADVI |
+| Maximum ADVI iterations | 45,000 |
+| Gradient samples | 4 |
+| ELBO samples | 100 |
+| ELBO evaluation frequency | Every 100 iterations |
+| Posterior samples per model | 1,000 |
+| Posterior draws for classification | Up to 100 |
+| ELBO summary window | Final 5 recorded evaluations |
+| Classification threshold | 0.5 |
+| Random seed | 123 (dimension-specific fitting seeds) |
+
+Run the analysis from the repository root:
+
+```r
+source("scripts/05_elbo_dimension_selection.R")
+```
+
+The script requires the R packages `rstan` and `pROC`, the prepared input data, and the Stan model specification.
+
+## Notes
+
+This analysis provides an ELBO-based comparison of alternative latent dimensions under a fixed training sample. It is distinct from the separate five-fold classification cross-validation and posterior predictive coverage analyses.
+
+The final summary table is intended to document the latent dimension selection procedure and support reporting of the selected model configuration in the manuscript.
