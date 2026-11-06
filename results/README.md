@@ -292,11 +292,11 @@ Because held-out participants' observed trajectories are used to estimate their 
 
 **The script generates only the two final publication-ready CSV tables. Intermediate predictions, subject-level coverage summaries, and fold-specific coverage metrics are calculated during execution but are not exported as separate files.**
 
-Intermediate Stan model fits are stored in a temporary working directory and automatically removed after execution. This approach minimizes unnecessary output files and keeps the repository focused on the results reported in the manuscript.
+Intermediate Stan model fits are stored in a temporary working directory and automatically removed after execution because their large file sizes make them unsuitable for inclusion in the GitHub repository. Only the final publication-ready CSV tables are retained.
 
 ## Reproducibility
 
-**Analysis script:** `scripts/06_predictive_coverage_two_tables.R`
+**Analysis script:** `scripts/04_predictive_coverage.R`
 
 **Stan model:** `stan/STAN_file.stan`
 
@@ -321,7 +321,7 @@ The analysis uses the following settings:
 Run the script from the repository root using:
 
 ```r
-source("scripts/06_predictive_coverage_two_tables.R")
+source("scripts/04_predictive_coverage.R")
 ```
 
 The script requires the R packages `rstan`, `dplyr`, and `tidyr`, together with the prepared dataset and Stan model specification.
