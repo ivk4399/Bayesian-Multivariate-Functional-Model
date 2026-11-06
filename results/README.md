@@ -467,3 +467,132 @@ The script requires the R packages `rstan` and `pROC`, the input data, and the S
 This analysis provides an ELBO-based comparison of alternative latent dimensions under a fixed training sample. It is distinct from the separate five-fold classification cross-validation and posterior predictive coverage analyses.
 
 The final summary table is intended to document the latent dimension selection procedure and support reporting of the selected model configuration in the manuscript.
+
+# Latent Dimension Importance Analysis
+
+## Overview
+
+
+The analysis investigates which emotion–AU combinations contribute most strongly to selected latent dimensions associated with the classification of children with autism spectrum disorder (ASD) and neurotypical (NT) children.
+
+The fitted model contains eight latent dimensions D=8. Four dimensions, d={3,6,7,8}, were selected for interpretation based on the posterior summaries of their corresponding logistic regression coefficients.
+
+For each selected dimension, the analysis quantifies the magnitude of its association with each emotion–AU combination using posterior samples of the AU- and emotion-specific regression matrices.
+
+The results provide an interpretable summary of how the latent structure of the model relates to facial expression patterns across the four emotions: Angry, Happy, Sad, and Surprised.
+
+## Output Files
+
+The analysis generates two final files in `results/importance/`.
+
+### 1. `B_Importance_Top5_Formatted_D3_D6_D7_D8.csv`
+
+This table presents the five highest-ranked emotion–AU combinations for each selected latent dimension.
+
+Each row corresponds to one emotion–AU combination within a particular latent dimension. Rankings are based on posterior mean importance.
+
+| Column | Description |
+|---|---|
+| `Latent_Dimension` | Selected latent dimension (3, 6, 7, 8) |
+| `Rank` | Importance ranking within the latent dimension |
+| `Emotion` | Facial emotion category |
+| `AU` | Facial Action Unit identifier |
+| `Importance` | Posterior mean importance score |
+| `SD` | Posterior standard deviation of the importance score |
+| `CrI_95` | Posterior mean and 95% credible interval |
+| `Dominant_Row` | Row of the regression matrix with the largest posterior mean absolute loading |
+| `Dominant_Loading` | Signed posterior mean loading for the dominant row |
+
+The output contains 20 rows: five emotion–AU combinations for each of the four selected latent dimensions.
+
+Higher importance scores indicate stronger loading magnitudes for the corresponding emotion–AU combination within that latent dimension.
+
+### 2. `B_Importance_Heatmap_D3_D6_D7_D8.png`
+
+The heatmap visualizes posterior mean importance across all 68 emotion–AU combinations for each selected latent dimension.
+
+The figure consists of four panels corresponding to latent dimensions 3, 6, 7, and 8.
+
+Within each panel:
+
+- The horizontal axis represents the four emotions.
+- The vertical axis represents the 17 facial Action Units.
+- Tile color represents posterior mean importance.
+- Higher importance values correspond to greater loading magnitudes.
+
+Unlike the top-five table, the heatmap includes all emotion–AU combinations, allowing the distribution of importance to be examined across the complete set of facial measurements.
+
+
+### Posterior uncertainty
+
+Importance is calculated separately for each posterior draw.
+
+Posterior standard deviations and 95% credible intervals are calculated from the distribution of draw-specific importance scores.
+
+This approach preserves uncertainty in the regression matrices under the variational posterior approximation rather than calculating importance solely from posterior mean coefficients.
+
+### Ranking procedure
+
+For each selected latent dimension, all 68 emotion–AU combinations are ranked in descending order of posterior mean importance.
+
+The five combinations with the highest scores are retained in the formatted summary table.
+
+The heatmap uses the complete set of importance scores rather than only the top-ranked combinations.
+
+## Interpretation of Results
+
+The importance analysis identifies emotion–AU combinations whose latent score patterns are most strongly associated with particular participant-level latent traits.
+
+A high importance score indicates that changes in the corresponding latent trait produce relatively large changes in the emotion–AU-specific latent score vector through the regression matrix B.
+
+Because importance is based on squared loadings, the scores do not indicate whether an AU increases or decreases with the latent trait.
+
+The `Dominant_Row` and `Dominant_Loading` columns provide additional information about the largest component of the corresponding regression-matrix column. However, the overall importance score reflects contributions from all matrix rows, not only the dominant component.
+
+The importance scores describe the model's latent loading structure and should not be interpreted as direct measures of AU intensity, causal effects, or independent evidence of statistically significant ASD–NT group differences.
+
+Furthermore, the importance scores are not classification coefficients. Their relevance to ASD classification is established through the separate logistic regression linking participant-level latent traits to diagnostic group.
+
+### Interpretation of the heatmap
+
+The heatmap facilitates comparisons across emotions, AUs, and selected latent dimensions.
+
+Concentrated regions of high importance indicate emotion–AU combinations that are particularly strongly represented by a given latent trait.
+
+Differences in the spatial patterns of importance across the four panels may suggest that the selected latent dimensions capture distinct aspects of facial expression variability.
+
+These patterns can help identify potentially informative facial movement features for further investigation.
+
+## Reproducibility
+
+**Analysis script:** `scripts/06_latent_importance.R`
+
+**Stan model:** `stan/STAN_file.stan`
+
+**Input dataset:** `data/elbow/full_parsed.RData`
+
+**Output directory:** `results/importance/`
+
+The script fits the Bayesian multivariate functional model with D=8, extracts posterior samples of the emotion–AU-specific regression matrices, calculates importance scores, and generates the formatted summary table and heatmap.
+
+Run the analysis from the repository root:
+
+```r
+source("scripts/06_latent_importance.R")
+```
+
+### Storage considerations
+
+The fitted Stan model is not included in the GitHub repository because of its large file size.
+
+Instead, the analysis script reconstructs the D=8 model fit from the prepared dataset and Stan model specification.
+
+The posterior draws and intermediate importance calculations are processed in memory and are not exported as separate files.
+
+## Notes
+
+This analysis interprets four selected latent traits within a single D=8 model. The dimension labels D3, D6, D7, and D8 do not refer to four independently fitted models.
+
+The importance analysis is complementary to the latent dimension selection, ASD classification, and posterior predictive coverage analyses.
+
+Together, these analyses evaluate model complexity, classification performance, predictive adequacy, and interpretability of the latent functional representation.
