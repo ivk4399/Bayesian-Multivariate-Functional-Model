@@ -19,16 +19,15 @@ The input data are organized into three subdirectories:
 data/
 ├── real/
 │   ├── Data_all.RData
-│   ├── full_parsed.RData
-│   └── imputed_matrix.csv
-│
+│   ├── imputed_matrix.csv
+│   
 ├── elbow/
 │   ├── full_parsed.RData
 │   └── folds.RData
 │
 └── coverage/
     ├── full_parsed.RData
-    └── full_parsed.rds
+ 
 ```
 
 ## 1. `data/real/` — Real-Data Analysis
