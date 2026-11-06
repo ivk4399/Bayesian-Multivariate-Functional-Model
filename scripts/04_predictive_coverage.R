@@ -35,7 +35,7 @@
 # REQUIRED R PACKAGES: rstan, dplyr, tidyr
 #
 # RUN FROM REPOSITORY ROOT:
-#   source("scripts/04_predictive.R")
+#   source("scripts/04_predictive_coverage.R")
 #
 # REPRODUCIBILITY NOTES
 #   Stan fold fits are written to a temporary working directory and removed
