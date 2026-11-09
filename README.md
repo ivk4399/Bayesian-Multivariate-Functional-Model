@@ -38,7 +38,7 @@ The uploaded code also uses packages such as `pROC`, `splines`, `dplyr`,
 
 1. Download/unzip the repository and set the working directory to its root.
 2. Install the required R packages and configure RStan. Use the included `stan/STAN_file.stan` (update source paths as needed). A working RStan installation and compatible C++ toolchain are required to compile and fit the Bayesian model.
-4. Prepare the input datasets
+4. Prepare the input datasets.
 
 Place the required research datasets in their corresponding directories:
 
