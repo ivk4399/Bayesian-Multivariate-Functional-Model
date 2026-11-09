@@ -37,34 +37,52 @@ The uploaded code also uses packages such as `pROC`, `splines`, `dplyr`,
 ## Quick start
 
 1. Download/unzip the repository and set the working directory to its root.
-2. Install the required R packages and configure RStan.
-3. Run `Rscript scripts/00_check_environment.R` to identify missing inputs.
-4. Use the included `stan/STAN_Paper2_theta_Identity.stan` (update source paths as needed).
-5. **For authorized local analysis only**, store restricted study inputs under `data/private/`; do not add them to Git.
-6. Follow `docs/REPRODUCIBILITY_AUDIT.md` to resolve paths and run each
-   script in sequence, checking outputs against the manuscript.
+2. Install the required R packages and configure RStan. Use the included `stan/STAN_file.stan` (update source paths as needed). A working RStan installation and compatible C++ toolchain are required to compile and fit the Bayesian model.
+4. Prepare the input datasets
 
-To generate **synthetic example data only**:
+Place the required research datasets in their corresponding directories:
 
-```sh
-Rscript scripts/09_make_example_data.R
+- `data/real/` — Main model, subject-level cross-validation,
+  and FPCA comparison analyses.
+- `data/coverage/` — Posterior predictive coverage analysis.
+- `data/elbow/` — ELBO-based latent dimension selection
+  and latent importance analysis.
+
+See `data/README.md` for descriptions of the required input files.
+
+5. Run the analyses
+
+Execute the scripts in R or RStudio as needed:
+
+```r
+source("scripts/01_main_model_tables.R")
+source("scripts/02_subject_level_cv_test.R")
+source("scripts/03_fpca_cv_test.R")
+source("scripts/04_predictive_coverage.R")
+source("scripts/05_elbo_dimension_selection.R")
+source("scripts/06_latent_importance.R")
 ```
 
-## Data availability and ethics
+Each script implements a specific analysis. The scripts do not
+necessarily need to be executed sequentially, provided their
+required input files are available.
 
-The original `Data_all.RData` and `imputed_matrix.csv` **cannot be shared** and are not included. Never upload participant-level data or derived sensitive artifacts. See `docs/RESTRICTED_DATA_POLICY.md` and `docs/DATA_DICTIONARY.md`. The generated examples are synthetic and cannot reproduce the empirical results.
+6. Reproducibility Notes
 
-## Reproducing publication results
+Some analyses require substantial computation because the Bayesian
+model is fitted using Stan.
 
-Do not claim reproduction from this archive yet. It requires the restricted datasets within an authorized environment, resolved dependencies and a verified clean run. The original notebook is retained for provenance, but should be
-removed from the public release if it contains sensitive information.
+Large fitted Stan objects are not included in the repository.
+Where applicable, the analysis scripts regenerate model fits
+from the prepared input datasets.
 
-## Citation
+The availability of the restricted datasets and a correctly
+configured RStan environment is necessary for full reproduction
+of the analyses.
 
-Please cite the associated manuscript (add full bibliographic details
-once finalized) and the versioned repository/DOI. See `CITATION.cff`.
 
-## Contact and licensing
+7. Citation
 
-Add a project contact email and an approved open-source license before
-public release. See `LICENSE_NOTE.md`.
+Please cite the associated manuscript and the versioned repository. See `CITATION.cff`.
+
+
