@@ -13,20 +13,22 @@ AU–emotion patterns.
 
 | Location | Description |
 |---|---|
-| `scripts/01_simulation_study.R` | Simulation scenarios and FPCA–logistic comparator |
-| `scripts/02_misspecification_study.R` | Latent-dimension misspecification experiments |
-| `scripts/03_main_model_tables.R` | Main real-data fits and summaries |
-| `scripts/04_subject_level_cv.R` | Subject-level cross-validation |
-| `scripts/05_fpca_comparators.R` | FPCA-based classifier comparisons |
-| `scripts/06_predictive_coverage.R` | Held-out predictive interval coverage |
-| `scripts/07_elbo_dimension_selection.R` | ELBO and dimension-selection analysis |
-| `scripts/08_latent_importance.R` | AU–emotion latent importance |
-| `R/` | Small reusable package and data checks |
+| `scripts/01_main_model_tables.R` | Main real-data fits and summaries |
+| `scripts/02_subject_level_cv_test.R` | Subject-level cross-validation |
+| `scripts/03_fpca_cv_test.R` | FPCA-based classifier comparisons |
+| `scripts/04_predictive_coverage.R` | Held-out predictive interval coverage |
+| `scripts/05_elbo_dimension_selection.R` | ELBO and dimension-selection analysis |
+| `scripts/06_latent_importance.R` | AU–emotion latent importance |
 | `stan/` | Supplied original Stan model |
-| `data/private/` | Restricted research inputs (excluded from Git) |
-| `data/example/` | Clearly labeled synthetic format examples |
-| `docs/` | Dataset dictionary and reproducibility audit |
-| `original/` | Original R Markdown retained for private audit only; excluded from public ZIP |
+| `data/coverage/` | Contains prepared facial Action Unit (AU) trajectory datasets used to evaluate posterior predictive interval coverage for ASD and NT participants across emotions and AUs |
+| `data/elbow/` | Contains prepared functional datasets and predefined subject-level cross-validation folds used for ELBO-based latent dimension selection and latent importance analysis |
+| `data/real/` | Contains transformed and preprocessed facial AU trajectory datasets used for the main Bayesian model, subject-level cross-validation, and FPCA-based classification comparisons |
+
+| `docs/` | Datasets and Results and dictionaries and reproducibility|
+| `results/` | results files |
+| `results/Coverage/` | Posterior predictive coverage summaries by diagnostic group and emotion–AU combination. |
+| `results/Main_Tables/` | Contains tables and posterior summaries from the main Bayesian multivariate functional model, including model parameter estimates, uncertainty intervals, and results supporting ASD versus NT classification. |
+| `results/elbow/` | ELBO-based latent dimension selection summary |
 
 ## Prerequisites
 
