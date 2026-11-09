@@ -32,9 +32,7 @@ AU–emotion patterns.
 
 R, RStan and its C++ toolchain, and other R packages imported by the scripts.
 The uploaded code also uses packages such as `pROC`, `splines`, `dplyr`,
-`tidyr`, `ggplot2`, `lme4`, `nnet`, and others. **Exact tested versions are
-not available**; record them after validating the analysis in a clean R
-environment.
+`tidyr`, `ggplot2`, `lme4`, `nnet`, and others. 
 
 ## Quick start
 
