@@ -238,7 +238,7 @@ Empirical predictive coverage was evaluated using pointwise 50%, 80%, and 95% po
 
 The analysis produces two publication-ready CSV tables.
 
-**1. `Table1_Overall_Group_Coverage_68_Emotion_AU.csv`**
+** 1. `Table1_Overall_Group_Coverage_68_Emotion_AU.csv`**
 
 This table summarizes empirical posterior predictive interval coverage separately for ASD and NT participants.
 
