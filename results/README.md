@@ -1,4 +1,4 @@
-# Main Model Results (D = 8)
+# Main Model Results
 
 ## Overview
 
@@ -88,7 +88,7 @@ The analysis requires R and the packages `rstan`, `pROC`, `dplyr`, `tidyr`, `kni
 
 Reproducing the model fit may require substantial computational resources. Small numerical differences may occur across software versions and computational environments.
 
-# Cross-Validation Results (D = 8)
+# Cross-Validation Results
 
 ## Overview
 
@@ -220,7 +220,7 @@ The script generates only the final publication-ready CSV table. Intermediate pr
 
 Small numerical differences may arise across computational environments because of stochastic model fitting and software-version differences.
 
-# Posterior Predictive Coverage Results (D = 8)
+# Posterior Predictive Coverage Results
 
 ## Overview
 
