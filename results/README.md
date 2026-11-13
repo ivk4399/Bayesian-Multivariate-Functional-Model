@@ -220,7 +220,7 @@ The script generates only the final publication-ready CSV table. Intermediate pr
 
 Small numerical differences may arise across computational environments because of stochastic model fitting and software-version differences.
 
-# Posterior Predictive Coverage Results
+# Posterior Predictive Coverage Results (D = 8)
 
 ## Overview
 
