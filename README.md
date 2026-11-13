@@ -62,6 +62,7 @@ source("scripts/03_fpca_cv_test.R")
 source("scripts/04_predictive_coverage.R")
 source("scripts/05_elbo_dimension_selection.R")
 source("scripts/06_latent_importance.R")
+source("scripts/07_Posterior_Predictive_ASD_NT_Heatmap.R")
 ```
 
 Each script implements a specific analysis. The scripts do not
