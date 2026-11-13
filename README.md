@@ -19,12 +19,13 @@ AU–emotion patterns.
 | `scripts/04_predictive_coverage.R` | Held-out predictive interval coverage |
 | `scripts/05_elbo_dimension_selection.R` | ELBO and dimension-selection analysis |
 | `scripts/06_latent_importance.R` | AU–emotion latent importance |
+| `scripts/07_Posterior_Predictive_ASD_NT_Heatmap.R` | Heatmap of posterior predictive ASD–NT differences for each emotion–AU combination 
 | `stan/` | Supplied original Stan model |
 | `data/coverage/` | Contains prepared facial Action Unit (AU) trajectory datasets used to evaluate posterior predictive interval coverage for ASD and NT participants across emotions and AUs |
 | `data/elbow/` | Contains prepared functional datasets and predefined subject-level cross-validation folds used for ELBO-based latent dimension selection and latent importance analysis |
 | `data/real/` | Contains transformed and preprocessed facial AU trajectory datasets used for the main Bayesian model, subject-level cross-validation, and FPCA-based classification comparisons |
 | `docs/` | Datasets and Results dictionaries and reproducibility notes|
-| `results/Coverage/` | Posterior predictive coverage summaries by diagnostic group and emotion–AU combination. |
+| `results/Coverage/` | Posterior predictive coverage summaries by diagnostic group and emotion–AU combination and a heatmap |
 | `results/Main_Tables/` | Contains tables and posterior summaries from the main Bayesian multivariate functional model, including model parameter estimates, uncertainty intervals, and results supporting ASD versus NT classification. |
 | `results/elbow/` | ELBO-based latent dimension selection summary |
 
