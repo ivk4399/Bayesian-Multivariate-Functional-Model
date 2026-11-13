@@ -4,9 +4,7 @@
 # PURPOSE
 #   Produce the interpretation of the fitted D = 8 Bayesian multivariate
 #   functional modelt. Identify the five highest-importance emotion–Action Unit 
-#   (AU) combinations for latent-trait dimensions d = 3, 6, 7, and 8, and 
-#   visualize importance for all 68 emotion–AU combinations in a four-panel 
-#   heatmap.
+#   (AU) combinations for latent-trait dimensions d = 3, 6, 7, and 8.
 #
 # SCIENTIFIC DEFINITION
 #   For posterior draw s, emotion j, AU k, and latent dimension d:
