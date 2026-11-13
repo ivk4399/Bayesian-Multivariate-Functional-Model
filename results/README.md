@@ -430,9 +430,7 @@ Only the heatmap PNG is saved by this script. The fitted Stan object, posterior 
 
 The analysis investigates which emotion–AU combinations contribute most strongly to selected latent dimensions associated with the classification of children with autism spectrum disorder (ASD) and neurotypical (NT) children.
 
-The fitted model contains eight latent dimensions D=8. Four dimensions, d={3,6,7,8}, were selected for interpretation based on the posterior summaries of their corresponding logistic regression coefficients.
-
-For each selected dimension, the analysis quantifies the magnitude of its association with each emotion–AU combination using posterior samples of the AU- and emotion-specific regression matrices.
+The fitted model contains eight latent dimensions D=8. Four dimensions, d={3,6,7,8}, were selected for interpretation based on the posterior summaries of their corresponding logistic regression coefficients. For each selected dimension, the analysis quantifies the magnitude of its association with each emotion–AU combination using posterior samples of the AU- and emotion-specific regression matrices.
 
 The results provide an interpretable summary of how the latent structure of the model relates to facial expression patterns across the four emotions: Angry, Happy, Sad, and Surprised.
 
@@ -461,22 +459,6 @@ Each row corresponds to one emotion–AU combination within a particular latent 
 The output contains 20 rows: five emotion–AU combinations for each of the four selected latent dimensions.
 
 Higher importance scores indicate stronger loading magnitudes for the corresponding emotion–AU combination within that latent dimension.
-
-
-**2. `B_Importance_Heatmap_D3_D6_D7_D8.png`**
-The heatmap visualizes posterior mean importance across all 68 emotion–AU combinations for each selected latent dimension.
-
-The figure consists of four panels corresponding to latent dimensions 3, 6, 7, and 8.
-
-Within each panel:
-
-- The horizontal axis represents the four emotions.
-- The vertical axis represents the 17 facial Action Units.
-- Tile color represents posterior mean importance.
-- Higher importance values correspond to greater loading magnitudes.
-
-Unlike the top-five table, the heatmap includes all emotion–AU combinations, allowing the distribution of importance to be examined across the complete set of facial measurements.
-
 
 ### Posterior uncertainty
 
@@ -507,16 +489,6 @@ The `Dominant_Row` and `Dominant_Loading` columns provide additional information
 The importance scores describe the model's latent loading structure and should not be interpreted as direct measures of AU intensity, causal effects, or independent evidence of statistically significant ASD–NT group differences.
 
 Furthermore, the importance scores are not classification coefficients. Their relevance to ASD classification is established through the separate logistic regression linking participant-level latent traits to diagnostic group.
-
-### Interpretation of the heatmap
-
-The heatmap facilitates comparisons across emotions, AUs, and selected latent dimensions.
-
-Concentrated regions of high importance indicate emotion–AU combinations that are particularly strongly represented by a given latent trait.
-
-Differences in the spatial patterns of importance across the four panels may suggest that the selected latent dimensions capture distinct aspects of facial expression variability.
-
-These patterns can help identify potentially informative facial movement features for further investigation.
 
 ## Reproducibility
 
