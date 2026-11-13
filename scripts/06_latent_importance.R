@@ -21,14 +21,14 @@
 #   stan/STAN_file.stan
 #   data/elbow/full_parsed.RData  
 #
-# OUTPUTS (exactly two files; no Stan fits or posterior draws are exported)
+# OUTPUTS (exactly one file; no Stan fits or posterior draws are exported)
 #   results/importance/B_Importance_Top5_Formatted_D3_D6_D7_D8.csv
-#   results/importance/B_Importance_Heatmap_D3_D6_D7_D8.png
+#   
 #
 # REPRODUCIBILITY
 #   Run from the repository root:
 #       source("scripts/06_latent_importance.R")
-#   Requires R packages rstan and ggplot2.
+#   Requires R packages rstan.
 #   Fitting D = 8 is computationally intensive. Stan's own
 #   temporary working files may be created by the package, but the script
 #   does not save fit objects, posterior draws, or intermediate tables.
@@ -234,51 +234,9 @@ stopifnot(nrow(formatted) == 20L,
           all(table(formatted$Latent_Dimension) == 5L),
           nrow(importance_all) == length(important_dims) * J * K)
 
-# 8. Heatmap of ALL 68 emotion-AU combinations per latent dimension -----------
-heatmap_data <- importance_all
-heatmap_data$Emotion <- factor(heatmap_data$Emotion,
-                                levels = Emotion_names)
-heatmap_data$AU <- factor(heatmap_data$AU, levels = rev(AU_names))
-heatmap_data$Latent_Dimension <- factor(heatmap_data$Latent_Dimension,
-                                         levels = important_dims)
 
-p_heatmap <- ggplot2::ggplot(
-  heatmap_data,
-  ggplot2::aes(x = Emotion, y = AU, fill = Importance_Mean)
-) +
-  ggplot2::geom_tile(color = "white", linewidth = 0.15) +
-  ggplot2::facet_wrap(
-    ~ Latent_Dimension, nrow = 1,
-    labeller = ggplot2::labeller(
-      Latent_Dimension = function(x) paste0("Dimension ", x)
-    )
-  ) +
-  ggplot2::scale_fill_viridis_c(option = "C", name = "Posterior mean\nimportance") +
-  ggplot2::labs(
-    title = "Emotion–AU loading importance for D=8 model",
-    subtitle = "Columns 3, 6, 7, and 8 of the latent regression matrices",
-    x = "Emotion", y = "Action unit"
-  ) +
-  ggplot2::theme_bw(base_size = 11) +
-  ggplot2::theme(
-    strip.text = ggplot2::element_text(face = "bold"),
-    axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
-    panel.grid = ggplot2::element_blank()
-  )
-
-# 9. Export ONLY the two requested publication-ready files --------------------
+# 8. Export  file --------------------
 csv_file <- file.path(out_dir,
   "B_Importance_Top5_Formatted_D3_D6_D7_D8.csv")
-png_file <- file.path(out_dir,
-  "B_Importance_Heatmap_D3_D6_D7_D8.png")
 
 utils::write.csv(formatted, file = csv_file, row.names = FALSE)
-ggplot2::ggsave(
-  filename = png_file, plot = p_heatmap,
-  width = 13, height = 7, units = "in", dpi = 300, bg = "white"
-)
-
-cat("\nAnalysis completed. Final outputs:\n",
-    normalizePath(csv_file), "\n",
-    normalizePath(png_file), "\n", sep = "")
-cat("No Stan fit files or intermediate result tables were saved.\n")
