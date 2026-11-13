@@ -440,7 +440,7 @@ The results provide an interpretable summary of how the latent structure of the 
 
 The analysis generates two final files in `results/importance/`.
 
-### 1. `B_Importance_Top5_Formatted_D3_D6_D7_D8.csv`
+**1.`B_Importance_Top5_Formatted_D3_D6_D7_D8.csv`**
 
 This table presents the five highest-ranked emotion–AU combinations for each selected latent dimension.
 
@@ -462,8 +462,8 @@ The output contains 20 rows: five emotion–AU combinations for each of the four
 
 Higher importance scores indicate stronger loading magnitudes for the corresponding emotion–AU combination within that latent dimension.
 
-### 2. `B_Importance_Heatmap_D3_D6_D7_D8.png`
 
+**2. `B_Importance_Heatmap_D3_D6_D7_D8.png`**
 The heatmap visualizes posterior mean importance across all 68 emotion–AU combinations for each selected latent dimension.
 
 The figure consists of four panels corresponding to latent dimensions 3, 6, 7, and 8.
