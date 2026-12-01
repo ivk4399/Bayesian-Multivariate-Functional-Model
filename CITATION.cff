@@ -3,7 +3,7 @@ cff-version: 1.2.0
 
 message: "If you use this code, please cite the associated manuscript and this software repository."
 
-title: "Explainable Bayesian Latent Score Model for Functional Data with Application to Autism Spectrum Disorder Scorings"
+title: "Classification through a Bayesian Latent Score Model for Multivariate Functional Data with Application to Autism Spectrum Disorder Scoring"
 
 type: software
 
