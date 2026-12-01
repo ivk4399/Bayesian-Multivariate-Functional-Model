@@ -2,7 +2,7 @@
 
 Copyright © 2026 University of Louisville. All rights reserved.
 
-This repository contains research code developed for the manuscript "Bayesian Latent Functional Model for Facial Action-Unit Trajectories."
+This repository contains research code developed for the manuscript "Classification through a Bayesian Latent Score Model for Multivariate Functional Data with Application to Autism Spectrum Disorder Scoring."
 
 No open-source license is granted for this repository.
 
