@@ -335,6 +335,109 @@ Coverage close to the nominal level indicates agreement between the predictive i
 These results provide a descriptive assessment of the Bayesian multivariate functional model's conditional predictive performance across diagnostic groups, emotions, and facial AUs.
 
 # Latent Dimension Selection Results
+# 05_elbo_dimension_selection.R — Latent Dimension Selection (Table S2)
+
+## Purpose
+
+This script selects the number of latent dimensions *D* for the Bayesian multivariate functional model. It compares the candidate dimensions *D* ∈ {3, 5, 8, 10, 12} on a single, fixed, subject-level split of the data:
+
+- **Training set:** all participants except those in fold 1 (43 children: 27 NT, 16 ASD).
+- **Held-out set:** the participants in fold 1 (12 children: 7 NT, 5 ASD).
+
+The same Stan model is fitted to the same training participants for every candidate *D*. For each *D*, the script reports:
+
+1. **Model fit:** the evidence lower bound (ELBO) from the variational fit.
+2. **Within-sample classification** of the training participants (`Train_*` columns). These are the values reported in Table S2 of the manuscript.
+3. **Out-of-sample classification** of the held-out fold 1 participants (`Heldout_*` columns). These are supplementary and are not used to select *D*.
+
+## Inputs
+
+All paths are relative to the repository root.
+
+| File | Object | Description |
+|---|---|---|
+| `stan/STAN_file.stan` | — | Stan model specification |
+| `data/elbow/full_parsed.RData` | `full_parsed` | Stan-ready data: curves (`Y_Curves`), AU, emotion and subject indices, and ASD labels for all 55 children |
+| `data/elbow/folds.RData` | `folds` | List of subject-level cross-validation folds; `folds[[1]]` is held out |
+| `data/real/Data_all.RData` | — | Original transformed AU data (optional; not loaded by this script) |
+
+## Output
+
+A single file: `results/elbow/D_selection_summary.csv`, with one row per candidate *D*.
+
+| Column | Description |
+|---|---|
+| `D` | Latent dimension |
+| `ELBO_last` | ELBO at the final logged iteration |
+| `ELBO_tail_mean` | Mean of the final five logged ELBO values (reported in Table S2) |
+| `ELBO_tail_sd` | Standard deviation of the final five logged ELBO values |
+| `ELBO_max` | Largest logged ELBO value |
+| `ELBO_n` | Number of logged ELBO evaluations |
+| `n_train`, `n_heldout` | Number of training and held-out participants |
+| `Train_AUC`, `Train_Accuracy`, `Train_Sensitivity`, `Train_Specificity`, `Train_Balanced_Accuracy` | Within-sample classification metrics for the training participants |
+| `Heldout_AUC`, `Heldout_Accuracy`, `Heldout_Sensitivity`, `Heldout_Specificity`, `Heldout_Balanced_Accuracy` | Out-of-sample classification metrics for the held-out participants |
+
+Stan fits, console logs, posterior draw files and per-subject predictions are kept in memory or in a temporary folder that is deleted when the script finishes. Only the summary CSV is saved.
+
+## Methods
+
+**Variational fit.** For each *D*, the model is fitted to the training participants with mean-field automatic differentiation variational inference (ADVI) via `rstan::vb()`:
+
+| Setting | Value |
+|---|---|
+| Maximum iterations | 45,000 (the algorithm stops earlier when the relative change in the ELBO falls below `tol_rel_obj` = 0.01, the rstan default) |
+| `grad_samples` | 4 |
+| `elbo_samples` | 100 |
+| `eval_elbo` | 100 |
+| `output_samples` | 1,000 |
+| Seed | 123 + *D* |
+
+**ELBO summary.** The ELBO trajectory is read from the ADVI console output, and the final five logged values are averaged. A larger (less negative) ELBO indicates better fit to the training curves.
+
+**Classification.** For each participant (training or held-out), the latent trait vector θᵢ is estimated from that participant's observed AU curves only, conditional on each posterior parameter draw (Eq. 4.2 in the manuscript; computed with the Woodbury identity). The predicted probability of ASD is then obtained from the logistic regression layer and averaged over 100 equally spaced posterior draws (out of the 1,000 available). Participants are classified as ASD when the averaged probability is ≥ 0.5. AUC is computed with `pROC`; accuracy, sensitivity, specificity and balanced accuracy are computed from the resulting confusion matrix.
+
+For training participants, these are within-sample predictions, because their curves and labels were used to fit the model. For held-out participants, they are out-of-sample predictions.
+
+**Selection rule.** Within-sample performance is expected to increase with *D*. The dimension is chosen where the within-sample AUC begins to level off (see Section 4.1 and Section 6.1 of the manuscript). The ELBO and the held-out metrics are reported for reference.
+
+## How to run
+
+1. Download or clone the repository and extract it to a regular folder (R cannot run scripts from inside a `.zip` file).
+2. In R, set the working directory to the repository root, i.e. the folder that contains `data/`, `scripts/`, `stan/` and `results/`:
+
+   ```r
+   setwd("path/to/Bayesian-Multivariate-Functional-Model")
+   list.files()   # should show data, results, scripts, stan, ...
+   ```
+
+3. Run the script:
+
+   ```r
+   source("scripts/05_elbo_dimension_selection.R")
+   ```
+
+## Requirements
+
+- R (≥ 4.0)
+- R packages: `rstan`, `pROC`
+- A working C++ toolchain for compiling the Stan model (Rtools on Windows)
+
+## Runtime
+
+Each fit typically converges within a few thousand ADVI iterations. Larger *D* takes longer per iteration (a gradient evaluation takes about 0.05 s for *D* = 3 and about 0.6 s for *D* = 8 on the machine described in the manuscript). Prediction for all 55 participants adds several minutes per *D*. Expect the complete run for all five dimensions to take from under an hour to a few hours, depending on hardware.
+
+## Notes
+
+- The script stops with an error if any required input file is missing, if fold 1 does not contain both ASD and NT participants, or if the ELBO trajectory cannot be read from the console output.
+- Variational inference is stochastic; refitting on different hardware or software versions may give slightly different numerical results.
+- The main analysis (`01_main_model_tables.R`) and the five-fold cross-validation (`02_fold_level_cv_test.R`) fit the selected model with *D* = 8.
+
+
+
+
+
+
+
 
 ## Overview
 
