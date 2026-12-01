@@ -10,8 +10,7 @@
 #   performance for each dimension, computed BOTH
 #     (a) within sample, for the training subjects of split 1 (Train_*), and
 #     (b) out of sample, for the held-out subjects of fold 1   (Heldout_*).
-#   NOTE: the previous version reported only (b); the prediction columns of
-#   Table S2 in the manuscript therefore were held-out (fold 1) results.
+
 #
 # OUTPUT (ONE FILE ONLY)
 #   results/elbow/D_selection_summary.csv
