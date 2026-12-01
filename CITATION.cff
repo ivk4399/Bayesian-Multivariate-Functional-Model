@@ -14,6 +14,11 @@ authors:
   - family-names: Gaskins
     given-names: Jeremy
     # orcid: "https://orcid.org/0000-0002-6284-3404"
+ - family-names: Barnes
+    given-names: Gregory
+ - family-names: Popa
+    given-names: Dan
+
 
 repository-code: "https://github.com/ivk4399/Bayesian-Multivariate-Functional-Model"
 
