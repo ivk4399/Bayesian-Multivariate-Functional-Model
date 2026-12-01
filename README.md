@@ -17,7 +17,7 @@ AU–emotion patterns.
 | `scripts/02_subject_level_cv_test.R` | Subject-level cross-validation |
 | `scripts/03_fpca_cv_test.R` | FPCA-based classifier comparisons |
 | `scripts/04_predictive_coverage.R` | Held-out predictive interval coverage |
-| `scripts/05_elbo_dimension_selection.R` | ELBO and dimension-selection analysis |
+| `scripts/05_elbo_dimension.R` | ELBO and dimension-selection analysis |
 | `scripts/06_latent_importance.R` | AU–emotion latent importance |
 | `scripts/07_Posterior_Predictive_ASD_NT_Heatmap.R` | Heatmap of posterior predictive ASD–NT differences for each emotion–AU combination 
 | `stan/` | Supplied original Stan model |
